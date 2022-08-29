@@ -44,9 +44,25 @@ There are three main types of attributes supported by DP³, each handled quite d
 
 ## Configuration
 
-TODO
+Each attribute is specified by the following set of parameters:
 
-
+| param                 | for types          | data-type                      | default value |  description |
+|-----------------------|--------------------|--------------------------------|---------------|--------------|
+| **`id`**              | all                | string (identifier)            | *(mandatory)* | Short string identifying the attribute, it's machine name (must match this regex `[a-zA-Z_][a-zA-Z0-9_-]*`, most importantly it can't contain a dot). Lower-case only is recommended. TODO: maybe allow some special symbols as prefixes? |
+| **`type`**            | all                | string                         | *(mandatory)* | Type of attribute. Can be either `plain`, `observations` or `timeseries`. |
+| `name`                | all                | string                         | same as `id`  | Attribute name for humans |
+| `description`         | all                | string                         | ""            | Longer description of the attribute, if needed |
+| `color`               | all                | `#xxxxxx`                      | None          | Color to use in GUI (useful mostly for tag values), not used currently |
+| **`data_type`**       | plain/observations | string, one of the types below | *(mandatory)* | Data type of attribute value, see below for the list of supported data types |
+| `categories`          | plain/observations | array of strings               | None          | List of categories if `data_type=category` and the set of possible values is known in advance and should be enforced. If not specified, any string can be stored as attr value, but only a small number of unique values are expected (which is important for display/search in GUI, for example) |
+| `confidence`          | plain/observations | bool                           | false         | Whether a confidence value should be stored along with data value or not. |
+| `multi_value`         | observations       | bool                           | false         | Whether multiple values can be set at the same time (can be enabled for all data types expect "tag" and "binary") |
+| **`history_params`**  | observations       | object, see below              | *(mandatory)* | History and time aggregation parameters. A subobject with fields described in the table below. |
+| `history_force_graph` | observations       | bool                           | false         | By default, if data type of attribute is array, we show it's history on web interface as table. This option can force tag-like graph with comma-joined values of that array as tags. |
+| `editable`            | plain/observations | bool                           | false         | Whether value of this attribute is editable via web interface. |
+| **`timeseries_type`** | timeseries         | string                         | *(mandatory)* | One of: `regular`, `irregular` or `irregular_intervals` |
+| `timeseries_params`   | timeseries         | object, see below              | None          | History parameters for timeseries. A subobject with fields described in the table below. |
+| **`series`**          | timeseries         | object of objects, see below   | *(mandatory)* | Configuration of series of data represented by this timeseries. |
 
 ## Data ingestion (datapoint API)
 
