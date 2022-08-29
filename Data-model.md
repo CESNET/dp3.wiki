@@ -85,7 +85,7 @@ Example:
 ```
 
 
-### Observation
+### Observations
 
 TODO (stávající data-pointy)
 
@@ -107,16 +107,15 @@ Example:
 Timeseries are sent to DP³ in "chunks", short timeseries that can later be joined together.
 Each chunk bears value(s) for one or more time instants.
 
-
-//The time-series datapoint looks like the other ones, but its value (`v`) is a 2D array - an array of arrays containing
+The time-series datapoint looks like the other ones, but its value (`v`) is an object (dictionary) whose values are arrays containing
 values of sub-series.
-In case of `irregular` (or `irregular_intervals`) timeseries, the first one (or two) arrays are the timestamps.
-All arrays must have the same length.
 
-TODO: nebylo by lepší mít to jako dict polí, aby bylo jasné, které pole je která sub-series? Nechávat to jen na pořadí přijde moc náchylné k chybám.
+All arrays must have the same length.
 
 `t1` and `t2` of the data-point should specify the observation period covered by this chunk.
 All times within `v` must lie between `t1` and `t2`.
+
+In case of `irregular` (or `irregular_intervals`) timeseries, there are implicit `time` (`irregular`) or `time_first` and `time_last` (`irregular_intervals`) sub-series to store time information.
 
 In regular time-series, time is not passed explicitly. The first value each of the sub-series is the value of the
 interval starting at `t1`, the second is of the next interval (`t1 + time_step`), etc.
@@ -131,14 +130,14 @@ Example of regularly sampled timeseries:
 {
   ...
   "t1": "2022-08-01T12:00:00",
-  "t2": "2022-08-01T12:15:00", // assuming time_step = 5 min
+  "t2": "2022-08-01T12:20:00", // assuming time_step = 5 min
   "v": {
     "a": [1, 3, 0, 2]
   }
 }
 ```
 
-In irregular time-series, timestamps must always 
+In irregular time-series, timestamps must always be present.
 
 Example of irregular timeseries:
 ```json
