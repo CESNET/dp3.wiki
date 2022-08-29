@@ -64,6 +64,37 @@ Each attribute is specified by the following set of parameters:
 | `timeseries_params`   | timeseries         | object, see below              | None          | History parameters for timeseries. A subobject with fields described in the table below. |
 | **`series`**          | timeseries         | object of objects, see below   | *(mandatory)* | Configuration of series of data represented by this timeseries. |
 
+#### History params
+
+| param         | type/format                                | default value | description |
+|---------------|--------------------------------------------|---------------|-------------|
+| `max_age`     | `<int><s/m/h/d>` (e.g. `30s`, `12h`, `7d`) | None          | How many seconds/minutes/hours/days of history to keep (older data-points/intervals are removed). |
+| `max_items`   | int (>0)                                   | None          | How many data-points/intervals to store (oldest ones are removed when limit is exceeded). |
+| `expire_time` |  `<int><s/m/h/d>` or `inf`                 | inf           | How long after the end time (`t2`) is the last value considered valid (i.e. is used as "current value"). Zero (`0`) means to strictly follow `t1,t2`. Zero can be specified without a unit (`s/m/h/d`). |
+
+*Note: At least one of `max_age` and `max_items` SHOULD be defined, otherwise the amount of stored data can grow unbounded.*
+
+#### Timeseries params
+
+| param     | type/format                                | default value | description |
+|-----------|--------------------------------------------|---------------|-------------|
+| `max_age` | `<int><s/m/h/d>` (e.g. `30s`, `12h`, `7d`) | None          | How many seconds/minutes/hours/days of history to keep (older data-points/intervals are removed). |
+
+*Note: `max_age` SHOULD be defined, otherwise the amount of stored data can grow unbounded.*
+
+#### Series
+
+Key for `series` object is `id` - short string identifying the series (e.g. `bytes`, `temperature`, `parcels`).
+
+| param      | type/format | default value | description |
+|------------|-------------|---------------|-------------|
+| **`type`** | string      | *(mandatory)* | Data type of series. Only `int` and `float` are allowed (also `time`, but that's used internally, see below). |
+
+Time `series` (axis) is added implicitly by DP³ and this behaviour is specific to selected `timeseries_type`:
+- regular: `"time": { "data_type": "time" }`
+- irregular: `"time": { "data_type": "time" }`
+- irregular_timestamps: `"time_first": { "data_type": "time" }, "time_last": { "data_type": "time" }`
+
 ## Data ingestion (datapoint API)
 
 ### Data-points
